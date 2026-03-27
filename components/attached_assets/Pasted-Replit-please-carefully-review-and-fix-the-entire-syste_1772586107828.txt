@@ -1,0 +1,283 @@
+Replit, please carefully review and fix the entire system. Currently many things are not working properly in the **web version**, and several features we discussed earlier are either incomplete or not functioning. Below is the **complete list of requirements and fixes based on our full discussion**. Please implement and verify everything step-by-step.
+
+---
+
+🚨 **MAIN ISSUE RIGHT NOW**
+
+The **web version is not working properly**, and the **role switching from the Settings page is not functioning**.
+This is the top priority to fix.
+
+I need the ability to **change user roles directly from Settings**, and it must update Firestore immediately.
+
+---
+
+# 1️⃣ FIRESTORE STRUCTURE (MUST EXIST)
+
+Ensure these collections exist and are used correctly.
+
+### users collection
+
+users/{userId}
+
+Fields required:
+
+* name
+* phone
+* role → "student" | "teacher" | "admin"
+* activeDeviceId
+* deviceChangeCount
+* isLocked
+* subscriptionExpiry
+
+Example document:
+
+users/{uid}
+
+name: "User Name"
+phone: "9876543210"
+role: "teacher"
+activeDeviceId: null
+deviceChangeCount: 0
+isLocked: false
+subscriptionExpiry: timestamp
+
+---
+
+### appSettings collection
+
+appSettings/contactInfo
+
+Fields:
+
+supportNumber: "+918179142535"
+whatsappLink: "[https://wa.me/918179142535](https://wa.me/918179142535)"
+
+⚠ IMPORTANT
+Do NOT hardcode this number anywhere.
+Always fetch it from Firestore.
+
+---
+
+### adminNotifications collection
+
+Used when account lock happens.
+
+Fields:
+
+type: "ACCOUNT_LOCKED"
+userName
+phone
+reason
+time
+
+---
+
+# 2️⃣ DEVICE LOGIN SECURITY SYSTEM
+
+The app must allow **only one active device**.
+
+Device ID should be stored using:
+
+* Expo SecureStore (mobile)
+* localStorage (web)
+
+Flow:
+
+1️⃣ First login → save deviceId
+2️⃣ Login from another device → old device auto logout
+3️⃣ Repeat switching → account locked
+
+When locked:
+
+* Set `isLocked = true`
+* Create admin notification
+* Show popup
+* Redirect to WhatsApp support
+
+---
+
+# 3️⃣ SUBSCRIPTION EXPIRY CHECK
+
+On login check:
+
+Date.now() > subscriptionExpiry
+
+If expired:
+
+Show popup:
+
+"Your subscription has expired.
+Please contact support."
+
+Then redirect to WhatsApp.
+
+---
+
+# 4️⃣ REALTIME AUTO LOGOUT
+
+Use Firestore `onSnapshot`.
+
+If activeDeviceId changes:
+
+Show message
+"Logged in on another device"
+
+Then logout immediately.
+
+Also logout if `isLocked` becomes true.
+
+---
+
+# 5️⃣ LOCK POPUP
+
+When account is locked show:
+
+"Your account has been locked due to multiple device login attempts.
+Please contact support."
+
+Then redirect to WhatsApp.
+
+Support number must come from Firestore.
+
+---
+
+# 6️⃣ ADMIN NOTIFICATION SYSTEM
+
+When account gets locked:
+
+Create document in:
+
+adminNotifications
+
+Include:
+
+* userName
+* phone
+* reason
+* timestamp
+
+Admin panel should display these alerts.
+
+---
+
+# 7️⃣ ADMIN PANEL FEATURES
+
+Admin must be able to:
+
+• Unlock user
+• Change user role
+• View lock notifications
+• Manage users
+
+---
+
+# 8️⃣ ADMIN UNLOCK USER
+
+When admin clicks unlock:
+
+Update Firestore:
+
+isLocked = false
+deviceChangeCount = 0
+activeDeviceId = null
+
+User can login again.
+
+---
+
+# 9️⃣ ROLE SWITCHING FROM SETTINGS (MOST IMPORTANT)
+
+Currently **this is not working**.
+
+Please implement properly.
+
+In **Settings page** add role selector:
+
+Options:
+
+* student
+* teacher
+* admin
+
+When admin changes role:
+
+Update Firestore:
+
+users/{userId}.role
+
+After update:
+
+• Refresh state
+• Load correct dashboard
+
+---
+
+# 🔟 ROLE BASED DASHBOARD
+
+After login:
+
+admin → Admin Dashboard
+teacher → Teacher Dashboard
+student → Student Dashboard
+
+Navigation must depend on role.
+
+---
+
+# 1️⃣1️⃣ WEB VERSION FIXES
+
+The web version currently has issues.
+
+Please check:
+
+• Firebase connection
+• Firestore reads/writes
+• Authentication state loading
+• Console errors
+• Role switching
+• Settings page functionality
+
+Everything must work smoothly on web.
+
+---
+
+# 1️⃣2️⃣ IMPORTANT UI REQUIREMENTS
+
+Also ensure:
+
+• All links open **inside the app**, not external browser
+• UI should be clean (no double background pages)
+• Icons must load correctly
+• Video links should work inside the app
+• Offline download section must stay inside app
+
+---
+
+# 1️⃣3️⃣ TEST COMPLETE FLOW
+
+Please test these scenarios:
+
+✅ User login first device
+✅ Login second device
+✅ Old device auto logout
+✅ Repeated switch → account locked
+✅ Admin receives notification
+✅ Locked user redirected to WhatsApp
+✅ Subscription expired popup
+✅ Admin unlock user
+✅ Admin change role from Settings
+✅ Dashboard changes based on role
+
+---
+
+# 🚨 FINAL NOTE
+
+Right now the **main problems are:**
+
+1. Web version not working properly
+2. Role switching from Settings not functioning
+3. Some UI issues and Firebase logic errors
+
+Please review the entire system, fix the web implementation, and ensure **all features above work correctly** before deployment.
+
+Let me know once everything is fixed and tested.

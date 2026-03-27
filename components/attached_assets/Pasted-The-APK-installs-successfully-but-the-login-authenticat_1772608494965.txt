@@ -1,0 +1,60 @@
+The APK installs successfully but the **login authentication flow is stuck**.
+
+After entering the mobile number, the app shows **loading but nothing happens**. OTP is not sent and the login process never continues.
+
+Please **investigate and fix the entire authentication flow in the production APK build**.
+
+Things to check carefully:
+
+1. **Firebase Phone Authentication Initialization**
+
+   * Verify Firebase Phone Auth is correctly initialized in the mobile app.
+   * Ensure `initializeApp()` is executed before authentication.
+
+2. **Firebase Production Configuration**
+
+   * Confirm the correct Firebase config is included in the **Expo production APK build**:
+   * apiKey
+   * authDomain
+   * projectId
+   * messagingSenderId
+   * appId
+
+3. **Backend OTP API Connection**
+
+   * Verify the OTP request is correctly calling the **Google Cloud deployed backend API**.
+   * Ensure the API base URL is pointing to the **production server**, not localhost.
+
+4. **Request Trigger**
+
+   * Confirm that clicking **Continue after entering the phone number actually triggers the OTP request**.
+   * Check network logs to confirm the request is sent.
+
+5. **Firebase Authorized Domains**
+
+   * Ensure all required domains are added in Firebase:
+   * App domain
+   * Backend domain
+   * Any authentication redirect domains
+
+6. **Android Permissions**
+
+   * Verify the APK includes required permissions:
+   * INTERNET
+   * ACCESS_NETWORK_STATE
+
+7. **Console / Network Errors**
+
+   * Inspect logs during OTP request.
+   * Check for Firebase errors, network failures, or blocked requests.
+
+8. **Expo Production Environment Variables**
+
+   * Ensure all environment variables are correctly injected in the production build.
+   * Verify `.env` variables are available in the compiled APK.
+
+Please **fully test the authentication flow after fixing**:
+
+Open App → Enter Mobile Number → Send OTP → Verify OTP → Login Successful.
+
+Once fixed, **rebuild and redeploy a new working APK**.

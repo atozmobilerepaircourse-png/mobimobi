@@ -1,0 +1,107 @@
+Fix the following issues in my mobile repair web app completely. Check all pages, backend functions, and Firebase connections. Remove errors and make everything fully functional.
+
+1. BOOK BUTTON ISSUE
+   Currently when a customer clicks the **Book** button on a technician card it opens **Brand Selection**.
+   Fix this flow:
+
+Customer Home → Click Technician → Open **Technician Profile Page**
+Technician Profile should include:
+
+* Technician photo
+* Name
+* Rating
+* Distance
+* Services
+* Price starting
+* Book Service button
+* Chat button
+
+When customer clicks **Chat**, open **direct chat between customer and technician**.
+
+2. TECHNICIAN PROFILE PAGE
+   Create a full technician profile screen with:
+
+* Profile image
+* Name
+* Verified badge
+* Rating
+* Distance
+* Available services
+* Estimated time
+* Chat button
+* Book service button
+
+3. ADMIN PANEL ADS FIX
+   In Admin Panel → Ads section:
+
+* Fix **Create Ad button** so ads appear on homepage banner.
+* Fix **Toggle switch** so admin can enable/disable ads.
+* Fix **Delete button** so ad deletes from database and UI.
+
+4. SETTINGS PAGE IMPROVEMENTS
+   Add these options in Settings:
+
+* Jobs
+* Bookings
+* Notifications
+* Help & Support
+
+5. NOTIFICATION SYSTEM CHECK
+   Verify notification system works correctly:
+
+* Order Updates
+* Messages
+* Promotions
+* System Alerts
+
+When toggled OFF, notifications should stop.
+When ON, notifications should work properly.
+
+6. SELL OPTION IMAGE UPLOAD FIX (IMPORTANT)
+   Currently image upload is not working in Sell page.
+
+Fix image upload so users can:
+
+* Upload multiple images
+* Preview images
+* Store images in Firebase Storage
+* Save image URL in database
+
+7. CUSTOMER LIVE LOCATION UPDATE
+   Fix customer location system.
+
+Customer should:
+
+* Allow location permission
+* Update live location
+* Send correct latitude and longitude
+* Show nearby technicians based on distance.
+
+8. TECHNICIAN DISTANCE CALCULATION
+   Distance should show correctly using GPS between:
+   Customer Location → Technician Location
+
+9. ERROR CLEANUP
+   Scan the full project and:
+
+* Remove console errors
+* Fix broken functions
+* Fix Firebase queries
+* Optimize UI loading
+* Ensure all buttons work.
+
+10. FINAL TEST
+    After fixing, test these flows completely:
+
+Customer Flow
+Home → Select Brand → Select Service → Choose Technician → Chat → Book Service
+
+Admin Flow
+Admin Panel → Create Ads → Toggle Ads → Delete Ads
+
+Sell Flow
+Sell Phone → Upload Images → Submit Listing
+
+Everything must work without errors.
+
+Do not break existing UI design. Only fix logic and functionality.

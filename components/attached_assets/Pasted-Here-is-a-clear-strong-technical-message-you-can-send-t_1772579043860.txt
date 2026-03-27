@@ -1,0 +1,103 @@
+Here is a **clear, strong, technical message** you can send to Replit 👇
+
+---
+
+Hi Replit Team,
+
+We need to update and fix the video system properly. Please implement the following changes carefully:
+
+1️⃣ Reels Must Use Bunny Stream (Same System as Courses)
+
+The Reels feature must use the exact same Bunny Stream upload system we implemented:
+
+* Create video via backend
+* Upload via TUS resumable upload
+* Bunny handles compression
+* Save metadata in DB
+
+Do NOT use normal URL-based video or external links for reels.
+Everything must upload directly to Bunny Stream.
+
+---
+
+2️⃣ Offline Download – In-App Only
+
+For offline download:
+
+* Do NOT open any external link.
+* Do NOT open browser.
+* Videos must be downloaded and stored inside the app storage only.
+* Use in-app secure storage (IndexedDB / App Storage / Secure File System).
+* Playback must work offline inside the app.
+* No direct public MP4 links exposed.
+
+All downloads must remain within the app environment.
+
+---
+
+3️⃣ Prevent External Link Opening
+
+Currently some links open outside the app.
+Fix this:
+
+* All video playback must use Bunny iframe embed.
+* No link should open in new tab.
+* Remove target="_blank".
+* Use in-app routing only.
+* Enforce internal WebView navigation only.
+
+Everything must stay inside the app.
+
+---
+
+4️⃣ Double Background Issue
+
+Currently two background layers are visible (double page effect).
+Fix layout:
+
+* Make it single-page layout.
+* Remove duplicate background container.
+* Ensure no nested scroll containers.
+* Fix CSS overflow issues.
+* Use single root wrapper.
+
+---
+
+5️⃣ Video URL Validation
+
+Check that:
+
+* Bunny playback URL works inside app.
+* HLS stream loads correctly.
+* No CORS issue.
+* Video loads in mobile view.
+* Test both Course and Reels playback.
+
+---
+
+6️⃣ Final Requirements
+
+✔ Large videos (2GB+) must upload.
+✔ Auto compression must work (Bunny encoding).
+✔ Reels and Courses use same architecture.
+✔ Offline download works inside app only.
+✔ No external browser opens.
+✔ Clean single-page UI.
+✔ Proper mobile responsive layout.
+
+Please implement, test on mobile device, and redeploy both frontend and backend.
+
+This is critical for production readiness.
+Thank you.
+
+---
+
+If you want, I can now also design:
+
+* 🔐 Secure offline encrypted storage
+* 📥 Proper offline caching system
+* 🎥 In-app custom video player
+* 📱 PWA offline video mode
+* 🚀 Final production checklist for deployment
+
+Tell me next step.

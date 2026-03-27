@@ -1,0 +1,88 @@
+🟢 PART 1: CREATE REPLIT PROJECT
+Step 1
+Go to Replit
+Create Node.js project
+Name it: telegram-like-chat
+🟢 PART 2: INSTALL PACKAGES (Replit Shell)
+Bash
+Copy code
+npm install express socket.io
+🟢 PART 3: BACKEND CODE (server.js)
+📌 Create file: server.js
+📌 Paste ALL this code
+Js
+Copy code
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
+// --------------------
+// SIMPLE DATABASE
+// --------------------
+let messages = [];   // stores chat messages
+let onlineUsers = new Set();
+
+// --------------------
+// SOCKET CONNECTION
+// --------------------
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
+  onlineUsers.add(socket.id);
+
+  // Send online count
+  io.emit("onlineCount", onlineUsers.size);
+
+  // Send old messages to new user
+  socket.emit("oldMessages", messages);
+
+  // When user sends message
+  socket.on("sendMessage", (data) => {
+    const message = {
+      id: Date.now(),
+      senderId: socket.id,
+      text: data.text,
+      createdAt: new Date().toLocaleTimeString(),
+      reactions: {}
+    };
+
+    messages.push(message);
+
+    io.emit("newMessage", message);
+  });
+
+  // Typing indicator
+  socket.on("typing", () => {
+    socket.broadcast.emit("typing");
+  });
+
+  // React to message
+  socket.on("react", ({ messageId, emoji }) => {
+    const msg = messages.find(m => m.id === messageId);
+    if (!msg.reactions[emoji]) msg.reactions[emoji] = 0;
+    msg.reactions[emoji]++;
+
+    io.emit("updateReactions", msg);
+  });
+
+  // Disconnect
+  socket.on("disconnect", () => {
+    onlineUsers.delete(socket.id);
+    io.emit("onlineCount", onlineUsers.size);
+    console.log("User disconnected");
+  });
+});
+
+// --------------------
+// SERVE FRONTEND
+// --------------------
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/index.html");
+});
+
+server.listen(3000, () => {
+  console.log("Server running on port 3000");
+});

@@ -1,0 +1,201 @@
+Got it 👍 Since **technicians already pay ₹499**, you **should remove extra revenue from technicians**. Keep the system simple so technicians feel it is fair. 💡
+
+So your **revenue model should be only from customers (subscription)**.
+
+---
+
+# ✅ Final Revenue Model (Simple & Clean)
+
+### Technician Side
+
+Technician pays **₹499 registration / membership**
+
+Benefits for technician:
+
+```text
+Get repair leads
+Receive customer chat requests
+Show in live help
+Sell spare parts
+Build ratings
+```
+
+No extra charges after ₹499.
+
+---
+
+### Customer Side
+
+Customer pays **₹30/month subscription** for premium support.
+
+Features unlocked:
+
+```text
+Message any technician
+Post mobile problems
+Join live help sessions
+Priority repair support
+```
+
+---
+
+# 📱 Final Home Screen Layout (Updated)
+
+Top section stays same:
+
+```
+Hello Arun 👋
+
+[ Check & Protect My Phone ]
+```
+
+Features under button:
+
+```
+Auto Detect | Full Diagnosis | Health Score | Insurance
+```
+
+---
+
+# Support Section
+
+```
+📹 Watch Live Help
+💬 Post My Problem
+```
+
+If user presses without subscription:
+
+```
+Premium Feature 🔒
+
+Subscribe to talk with technicians
+
+₹30 / month
+```
+
+Button:
+
+```
+Subscribe Now
+```
+
+---
+
+# Subscription Card (In the Red Box Area)
+
+Add this card:
+
+```
+⭐ Premium Support Plan
+
+Talk to mobile technicians anytime
+
+✔ Chat with technicians
+✔ Post repair problems
+✔ Join live help sessions
+✔ Priority support
+
+₹30 / Month
+
+[ Subscribe Now ]
+```
+
+If active:
+
+```
+Premium Active ✅
+```
+
+---
+
+# Bottom Navigation
+
+Change middle button to **Support**
+
+```
+Home | Support | Repairs | Profile
+```
+
+Support page includes:
+
+```
+Live Help
+Chat Technician
+Post Problem
+My Support Tickets
+```
+
+---
+
+# Razorpay Payment Flow
+
+```
+Customer presses Subscribe
+↓
+Razorpay payment
+↓
+Payment success
+↓
+Subscription activated
+↓
+Unlock premium features
+```
+
+---
+
+# Firebase Database Example
+
+Add subscription table:
+
+```
+subscriptions
+   user_id
+   plan_name
+   price
+   start_date
+   expiry_date
+   status
+   payment_id
+```
+
+Example:
+
+```
+user_id: 101
+plan: premium_support
+price: 30
+status: active
+expiry: 2026-04-05
+```
+
+---
+
+# 🔥 Your App Business Model Now
+
+You earn from:
+
+```
+Technician Registration ₹499
+Customer Subscription ₹30/month
+Insurance plans
+Repair bookings
+Spare parts sales
+```
+
+This is a **very strong marketplace model**.
+
+---
+
+💡 **One more important suggestion for your UI (very important):**
+That **big empty space you marked** should also show:
+
+```
+Technicians Online Now
+```
+
+Because when customers see **experts online**, they will **subscribe faster**.
+
+---
+
+If you want, I can also show you **the exact Replit prompt to implement this subscription + Razorpay lock system perfectly in your current app**. 🚀

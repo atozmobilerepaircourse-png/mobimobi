@@ -1,0 +1,93 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "system-ui",
+      "count": 6
+    },
+    {
+      "family": "-apple-system",
+      "count": 6
+    },
+    {
+      "family": "sans-serif",
+      "count": 6
+    }
+  ],
+  "colors": {
+    "primary": "#FF6B35",
+    "accent": "#FF6B35",
+    "background": "#0D0D0F",
+    "textPrimary": "#0D0D0F",
+    "link": "#FF6B35"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "system-ui",
+      "heading": "system-ui"
+    },
+    "fontStacks": {
+      "body": [
+        "system-ui",
+        "-apple-system",
+        "sans-serif"
+      ],
+      "heading": [
+        "system-ui",
+        "-apple-system",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "system-ui",
+        "-apple-system",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "16px",
+      "h2": "24px",
+      "body": "15px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "0px"
+  },
+  "components": {},
+  "images": {
+    "logo": null,
+    "favicon": null,
+    "ogImage": null
+  },
+  "personality": {
+    "tone": "professional",
+    "energy": "medium",
+    "targetAudience": "unknown"
+  },
+  "designSystem": {
+    "framework": "unknown",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0,
+    "colors": 0,
+    "overall": 0
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": false,
+      "llmSucceeded": false,
+      "finalSource": "none",
+      "rawLogoSelection": {
+        "selectedLogoIndex": -1,
+        "selectedLogoReasoning": "LLM failed",
+        "confidence": 0
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": false,
+      "llmSucceeded": false,
+      "error": "LLM call failed or returned fallback values"
+    }
+  }
+}

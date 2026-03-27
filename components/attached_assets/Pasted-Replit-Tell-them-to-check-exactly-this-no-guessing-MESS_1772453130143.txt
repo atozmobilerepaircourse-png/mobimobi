@@ -1,0 +1,83 @@
+Replit.
+Tell them to check exactly this, no guessing.
+📩 MESSAGE TO SEND TO REPLIT
+We have:
+✅ Frontend deployed to Firebase
+✅ Backend deployed to Cloud Run (asia-south1)
+✅ Database on Neon
+❌ Clicking “Continue” does nothing
+We need to debug step by step.
+1️⃣ Confirm Frontend Is Calling Correct Backend
+Search entire frontend project for:
+Copy code
+
+run.app
+Check:
+What exact backend URL is being used?
+Is it pointing to repair-backend (asia-south1)?
+Or is it pointing to repair-backend-us?
+Or old deleted URL?
+It MUST match this exactly:
+Copy code
+
+https://repair-backend-xxxxx-asia-south1.a.run.app
+If not, replace it.
+2️⃣ Check How API Base URL Is Defined
+Is backend URL:
+Hardcoded in a JS file?
+Loaded from .env?
+Using process.env.REACT_APP_API_URL?
+Using import.meta.env.VITE_API_URL?
+If using .env:
+Confirm the correct URL is inside .env.
+3️⃣ IMPORTANT — After Changing URL
+Rebuild frontend:
+Copy code
+
+npm run build
+Then redeploy:
+Copy code
+
+firebase deploy
+If rebuild not done → Firebase will still use old backend URL.
+4️⃣ Check If Button Click Actually Calls API
+Open browser DevTools → Network tab
+Click “Continue”
+Check:
+Is a request being sent?
+What URL is being called?
+What status code? (200 / 404 / 500 / no request at all)
+If no request appears → problem is frontend JavaScript.
+If request appears but fails → problem is backend or CORS.
+5️⃣ Check Backend Logs in Cloud Run
+Open:
+Cloud Run → repair-backend (asia-south1) → Logs
+Click Continue in frontend.
+See if any error appears like:
+Database connection failed
+CORS error
+500 internal error
+Route not found
+6️⃣ Confirm Backend Has Correct Route
+Check backend code:
+Does it actually have route for the API being called?
+Example:
+Copy code
+
+app.post("/send-otp", ...)
+If frontend calls:
+Copy code
+
+/api/send-otp
+But backend only has:
+Copy code
+
+/send-otp
+Then it will fail.
+Route names must match exactly.
+🎯 Final Goal
+We need to confirm:
+What exact URL frontend is calling
+What status code it returns
+What backend logs show
+Without these 3 things we are guessing.

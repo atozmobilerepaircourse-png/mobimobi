@@ -1,0 +1,112 @@
+📱 REPAIRHUB – COMPLETE APP STRUCTURE (ONE PAGE)
+🔐 1. USER REGISTRATION
+Mobile Number Login (OTP verification)
+Profile Creation:
+Name
+Photo
+Role Selection:
+Technician
+Teacher
+Supplier
+Job Provider
+Skills / Specialization
+City & State
+Experience
+Shop Name (optional)
+🏠 2. HOME FEED (MAIN SCREEN)
+All users can Post
+Post types:
+Repair Images
+Videos
+Job Updates
+Training Info
+Tools / Parts Info
+Like ❤️
+Comment 💬
+Share 🔁
+☰ 3. TOP LEFT MENU (MAIN NAVIGATION)
+👨‍🔧 Technicians (All India)
+Search technician
+Filter by city / skill
+View profile
+Contact option
+👨‍🏫 Teachers (All India)
+Training institutes
+Online trainers
+Course posts
+🏪 Suppliers (All India)
+Spare parts sellers
+Tool suppliers
+Wholesale contacts
+💼 Jobs
+Job postings
+Apply option
+Technician hiring
+📝 My Posts
+Manage uploaded posts
+👤 Profile
+Edit profile
+Skills update
+Portfolio
+⚙ Settings
+Dark Theme (default)
+Notifications
+Logout
+➕ 4. POST SYSTEM
+Floating “+ Post” Button
+Upload:
+Image
+Video
+Text
+Category selection:
+Repair Work
+Job
+Training
+Supplier
+🔎 5. SEARCH SYSTEM
+Global search for:
+Technicians
+Teachers
+Suppliers
+Jobs
+Posts
+💬 6. CHAT SYSTEM (Future Phase)
+Technician ↔️ Technician messaging
+Job discussions
+Supplier communication
+🧠 7. ADMIN PANEL (YOU MANAGE)
+Verify users
+Delete spam posts
+Ban accounts
+Feature posts
+Job approval
+🌍 8. EXPANSION PLAN
+Phase 1 → India 🇮🇳
+Phase 2 → South Asia
+Phase 3 → Worldwide 🌎
+🗄️ 9. DATABASE TABLES
+Users
+Posts
+Comments
+Likes
+Jobs
+Suppliers
+Teachers
+Messages (future)
+🎨 10. DESIGN STYLE
+Dark Theme UI
+Simple icons
+Fast loading
+Technician-friendly layout
+🛠️ 11. TECH STACK (Android Studio)
+Kotlin (Recommended)
+Firebase Authentication (OTP)
+Firebase Firestore (Database)
+Firebase Storage (Images/Videos)
+Firebase Cloud Messaging (Notifications)
+✅ This is your complete startup-level app blueprint in one page.
+If you want next, I can give you:
+🔥 Exact Android Studio folder structure (copy-paste ready)
+🔥 Database schema diagram
+🔥 Step-by-step app building roadmap (Day 1 → Launch)
+🔥 UI screen layout design

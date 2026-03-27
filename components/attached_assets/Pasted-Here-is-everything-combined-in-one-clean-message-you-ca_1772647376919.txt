@@ -1,0 +1,130 @@
+Here is **everything combined in one clean message** you can send to **Replit** with the screenshots so they fix all problems and add the new systems.
+
+Please review the attached screenshots and fix the following issues in the app. These are critical before building the final APK and AAB.
+
+1️⃣ Live Tab – Image Sharing
+When a teacher uploads an image using “Share Photo with All”, the image must appear in the Live tab feed so all users can see it in real time. Currently the image is not appearing.
+
+2️⃣ Snap Map UI Change
+Remove the Snap Map section from the Directory page.
+Instead keep only a small Snap Map icon near the Home screen shortcuts area so users can open the map from there.
+
+3️⃣ Chat Rename
+Change Chat to “Live Chat” everywhere in the app and update the icon accordingly.
+
+4️⃣ Admin Panel – Remove Payouts
+Remove the Payouts section completely from the Admin panel.
+
+5️⃣ Teacher Payments Model
+Remove the commission system and implement a subscription-based access model for teachers similar to the admin subscription control.
+
+6️⃣ Admin Security Panel
+In the Security tab blocked users cannot be unlocked.
+Fix the unlock user functionality so admins can unblock users properly.
+
+7️⃣ Role Change in Settings
+Users are currently unable to change roles (Teacher / Technician / Supplier / Customer) from Settings.
+Fix the role switching functionality.
+
+8️⃣ Google Login Not Working
+Google Sign-In is currently not working.
+Please verify and fix:
+• Firebase authentication configuration
+• Google OAuth credentials
+• Android SHA keys
+• Expo mobile build compatibility
+
+9️⃣ APK Home Screen Icon
+After installing the APK the app icon shortcut on the device home screen must open the app properly. Fix launch activity and deep linking.
+
+🔟 Customer Subscription
+Add a subscription tab for Customers also.
+When subscription is inactive show a popup message with:
+• my contact number
+• WhatsApp contact link
+
+Admin will control the subscription pricing.
+
+──────── EXTRA IMPROVEMENTS BEFORE FINAL BUILD ────────
+
+11️⃣ Image Optimization
+All uploaded images must be automatically compressed before storing in Google Cloud Storage to reduce storage and bandwidth cost.
+
+12️⃣ Push Notifications
+Implement Firebase push notifications for:
+• Live session started
+• New shop products
+• New message in Live Chat
+• Subscription expiry reminder
+
+13️⃣ App Performance Optimization
+Improve loading speed by reducing unnecessary API calls and adding caching for feed, directory, and shop.
+
+14️⃣ Error Handling
+If any API fails show a proper error message instead of infinite loading.
+
+──────── TRUST / REPUTATION SYSTEM ────────
+
+15️⃣ Trust Score
+Each user profile should display a Trust Score based on:
+• profile completion
+• verified phone
+• active subscription
+• successful sessions or services
+• positive reviews
+
+16️⃣ Rating System
+Allow customers to rate users after service, session, or purchase using:
+⭐ 1–5 star rating
+Optional review comment.
+
+17️⃣ Reputation Badges
+Display badges based on Trust Score:
+• New Member
+• Trusted
+• Pro
+• Verified Expert
+
+Badges should appear on profile cards, directory listings, and live sessions.
+
+18️⃣ Review Section
+Each profile should show reviews including:
+• rating
+• comment
+• reviewer name
+• date
+
+19️⃣ Directory Sorting
+Allow sorting directory results by:
+• highest rated
+• most trusted
+• recently active
+• nearest location
+
+20️⃣ Anti-Spam Protection
+Only users who actually interacted (service, session, or purchase) can leave a review.
+
+21️⃣ Admin Moderation
+Admin panel must allow:
+• removing fake reviews
+• resetting reputation scores
+• banning users abusing ratings.
+
+──────── FUTURE GROWTH FEATURE ────────
+
+22️⃣ Nearby Work / Job Requests
+Allow customers to post service requests such as:
+“Need laptop repair in my area”.
+
+Nearby technicians receive notification and can respond.
+This feature should include:
+• job request posting
+• location-based matching
+• technician response system
+• chat with customer.
+
+After implementing all these changes please test the entire system end-to-end and then generate the final APK and AAB build with no errors.
+
+This message will make Replit handle **all problems + improvements together**.
+
+If you want, I can also show you **one UI layout change that will make your app look like a professional startup app (currently your navigation layout is a little weak)**. 🚀

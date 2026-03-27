@@ -1,0 +1,151 @@
+Your **Customer Home UI** is already good. Now you want to **add Mobile Insurance** (₹30/month etc.). The best way is to add it as a **separate card in the customer home screen**, just like Urban Company style. This keeps it simple and visible.
+
+## 1️⃣ Add Insurance Card in Home Screen
+
+Place it **below the first 4 cards** (Live Help, Snap Map, Live Chat, Alerts).
+
+**New Card:**
+
+🛡 **Mobile Insurance**
+“Protect your phone from damage”
+₹30 / month
+
+Button: **Get Insurance**
+
+UI Example layout:
+
+```
+Live Help        Snap Map
+Live Chat        My Alerts
+
+Mobile Insurance (NEW)
+Protect your phone from accidental damage
+Starting ₹30 / month
+[ Get Insurance ]
+```
+
+---
+
+## 2️⃣ Insurance Page (When user clicks)
+
+Open a **new screen**.
+
+**Title:** Mobile Protection Plan
+
+Show plans:
+
+**Basic Plan**
+
+* ₹30 / month
+* Accidental damage cover
+* ₹500 repair discount
+
+**Premium Plan**
+
+* ₹59 / month
+* Screen damage cover
+* Water damage
+* ₹1000 repair discount
+
+Button: **Subscribe**
+
+Payment options:
+
+* UPI
+* Card
+* Wallet
+
+---
+
+## 3️⃣ How Claim Works
+
+Inside insurance page show steps:
+
+1️⃣ Phone damaged
+2️⃣ Open app → **Claim Insurance**
+3️⃣ Upload photo
+4️⃣ Technician assigned
+5️⃣ Get **₹500 discount repair**
+
+---
+
+## 4️⃣ Admin Panel Controls
+
+You should control these from **Admin Panel**.
+
+Admin can edit:
+
+* Monthly price
+* Discount amount
+* Plan types
+* Active / inactive plans
+
+Example:
+
+```
+Plan Name
+Price per month
+Repair Discount
+Coverage
+Status
+```
+
+---
+
+## 5️⃣ Add New Bottom Navigation (Optional)
+
+If you want more visibility:
+
+Bottom bar add:
+
+```
+Home | Experts | Shop | Insurance | Profile
+```
+
+Insurance page shows:
+
+* Active plan
+* Claim insurance
+* Payment history
+
+---
+
+## 6️⃣ Final Customer App Structure
+
+Your **customer app will look like this:**
+
+**Home**
+
+* Search repair
+* Live Help
+* Snap Map
+* Live Chat
+* Alerts
+* **Mobile Insurance**
+* Nearby technicians
+
+**Experts**
+
+* Book technician
+
+**Shop**
+
+* Buy parts
+
+**Post Job**
+
+* Post repair job
+
+**Profile**
+
+* Orders
+* Insurance
+* Settings
+
+---
+
+✅ This will make your app like **Urban Company + Insurance service**.
+
+---
+
+💡 If you want, I can also show you a **🔥 much better UI layout (professional like Urban Company)** for your customer home screen.

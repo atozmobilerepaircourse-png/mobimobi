@@ -1,0 +1,316 @@
+Perfect Arun 🔥
+Now I’m giving you the FINAL COMPLETE SYSTEM WITH ADMIN LOCK NOTIFICATION
+
+This includes EVERYTHING:
+
+✅ Single device login
+✅ Auto logout old device
+✅ Lock after repeated device change
+✅ Subscription expiry lock
+✅ Central admin contact control
+✅ WhatsApp redirect
+✅ Admin unlock option
+✅ 🔔 Send admin notification when user gets locked
+✅ One complete overall text + system
+
+
+---
+
+🚀 COMPLETE ENTERPRISE SECURITY + SUBSCRIPTION + ADMIN ALERT SYSTEM
+
+
+---
+
+🧱 1️⃣ FIRESTORE STRUCTURE
+
+✅ users collection
+
+users
+   userId
+      name: "User Name"
+      phone: "9876543210"
+      role: "teacher"
+      activeDeviceId: "device_123"
+      deviceChangeCount: 0
+      isLocked: false
+      subscriptionExpiry: 1710000000000
+
+
+---
+
+✅ appSettings collection (Central Contact Control)
+
+appSettings
+   contactInfo
+      supportNumber: "+918179142535"
+      whatsappLink: "https://wa.me/918179142535"
+      adminEmail: "youradmin@gmail.com"
+
+🔥 Change number once → updates everywhere.
+
+
+---
+
+📱 2️⃣ DEVICE ID SYSTEM (Expo Example)
+
+import * as SecureStore from "expo-secure-store";
+import * as Crypto from "expo-crypto";
+
+export async function getDeviceId() {
+  let deviceId = await SecureStore.getItemAsync("deviceId");
+
+  if (!deviceId) {
+    deviceId = await Crypto.digestStringAsync(
+      Crypto.CryptoDigestAlgorithm.SHA256,
+      Date.now().toString()
+    );
+    await SecureStore.setItemAsync("deviceId", deviceId);
+  }
+
+  return deviceId;
+}
+
+
+---
+
+🔐 3️⃣ LOGIN SECURITY CHECK WITH LOCK LOGIC
+
+const deviceId = await getDeviceId();
+const userRef = doc(db, "users", user.uid);
+const userSnap = await getDoc(userRef);
+const userData = userSnap.data();
+
+const settingsSnap = await getDoc(doc(db, "appSettings", "contactInfo"));
+const contact = settingsSnap.data();
+
+// 🚨 If already locked
+if (userData.isLocked) {
+  showContactPopup(contact);
+  await signOut(auth);
+  return;
+}
+
+// ⏳ Subscription Expiry
+if (Date.now() > userData.subscriptionExpiry) {
+  showSubscriptionPopup(contact);
+  await signOut(auth);
+  return;
+}
+
+// 📱 First Login
+if (!userData.activeDeviceId) {
+  await updateDoc(userRef, { activeDeviceId: deviceId });
+}
+else if (userData.activeDeviceId !== deviceId) {
+
+  const newCount = (userData.deviceChangeCount || 0) + 1;
+
+  if (newCount > 1) {
+
+    await updateDoc(userRef, { 
+      isLocked: true,
+      deviceChangeCount: newCount
+    });
+
+    // 🔔 Send admin lock notification
+    await sendAdminLockNotification(userData);
+
+    showContactPopup(contact);
+    await signOut(auth);
+    return;
+  }
+
+  await updateDoc(userRef, {
+    activeDeviceId: deviceId,
+    deviceChangeCount: newCount
+  });
+}
+
+
+---
+
+🔔 4️⃣ SEND ADMIN LOCK NOTIFICATION
+
+You have 3 options:
+
+
+---
+
+✅ Option 1: Save Notification in Firestore (Simple)
+
+async function sendAdminLockNotification(userData) {
+  await addDoc(collection(db, "adminNotifications"), {
+    type: "ACCOUNT_LOCKED",
+    userName: userData.name,
+    phone: userData.phone,
+    time: Date.now(),
+    reason: "Multiple device login attempt"
+  });
+}
+
+Admin panel shows unread alerts.
+
+
+---
+
+✅ Option 2: Send Email (Backend - Node.js)
+
+Using nodemailer:
+
+const nodemailer = require("nodemailer");
+
+async function sendEmailNotification(user) {
+
+  let transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.ADMIN_EMAIL,
+      pass: process.env.ADMIN_EMAIL_PASS,
+    },
+  });
+
+  await transporter.sendMail({
+    from: process.env.ADMIN_EMAIL,
+    to: process.env.ADMIN_EMAIL,
+    subject: "🚨 User Account Locked",
+    text: `
+User: ${user.name}
+Phone: ${user.phone}
+Reason: Multiple device login
+Time: ${new Date()}
+`
+  });
+}
+
+
+---
+
+✅ Option 3: WhatsApp Auto Alert (Advanced)
+
+Using WhatsApp API (Twilio / Meta API)
+
+If you want I’ll build that separately.
+
+
+---
+
+🚨 5️⃣ LOCK POPUP (Central Contact)
+
+function showContactPopup(contact) {
+  alert(
+    "Your account has been locked due to multiple device login attempts.\n\n" +
+    "Please contact Arun Sir:\n" +
+    contact.supportNumber
+  );
+
+  window.location.href = contact.whatsappLink;
+}
+
+
+---
+
+💳 6️⃣ SUBSCRIPTION EXPIRY POPUP
+
+function showSubscriptionPopup(contact) {
+  alert(
+    "Your subscription has expired.\n\n" +
+    "Please renew by contacting:\n" +
+    contact.supportNumber
+  );
+
+  window.location.href = contact.whatsappLink;
+}
+
+
+---
+
+🔄 7️⃣ AUTO LOGOUT OLD DEVICE (Realtime Protection)
+
+onSnapshot(doc(db, "users", user.uid), (docSnap) => {
+  const data = docSnap.data();
+
+  if (data.activeDeviceId !== deviceId) {
+    alert("Your account logged in on another device.");
+    signOut(auth);
+  }
+
+  if (data.isLocked) {
+    showContactPopup(contact);
+    signOut(auth);
+  }
+});
+
+
+---
+
+🔓 8️⃣ ADMIN UNLOCK SYSTEM
+
+await updateDoc(doc(db, "users", userId), {
+  isLocked: false,
+  deviceChangeCount: 0,
+  activeDeviceId: null
+});
+
+
+---
+
+🎯 FINAL SYSTEM BEHAVIOR
+
+Situation	Result
+
+First device login	✅ Allowed
+Second device login	⚠ Old device logout
+Repeat device change	🚨 Account locked
+Lock event	🔔 Admin notified
+Locked user tries login	🚨 Popup + WhatsApp
+Subscription expired	🚨 Contact popup
+Admin changes number	✅ Updates everywhere
+
+
+
+---
+
+🔐 SECURITY LEVEL
+
+✔ Single device restriction
+✔ Real-time logout
+✔ Lock after repeated switching
+✔ Subscription expiry enforcement
+✔ Central contact control
+✔ Admin notification on lock
+✔ Email alert option
+✔ WhatsApp redirect
+✔ Admin unlock control
+
+
+---
+
+💼 Business Impact For You
+
+This system:
+
+• Stops account sharing
+• Prevents password sharing
+• Protects subscription revenue
+• Gives you full control
+• Notifies you instantly when misuse happens
+
+
+---
+
+If you want next level:
+
+Lock after 3 attempts instead of 1
+
+Allow 2 devices max
+
+Auto reset device count after 30 days
+
+Auto WhatsApp message to you when lock happens
+
+Show device name in admin panel
+
+Track IP + location
+
+
+Tell me which level you want next Arun 🚀

@@ -1,0 +1,88 @@
+✅ Subscription skipped for admin (8179142535)
+✅ Admin full control
+✅ Technicians / Suppliers / Teachers only 30% control
+❌ Notification not working – need fix
+I will give you clear setup structure (Firebase + Admin Panel logic).
+✅ 1️⃣ Skip Subscription for Admin (8179142535)
+Best Method: Role-Based Subscription Control
+In Firebase Firestore → Users Collection:
+Example:
+users
+   uid123
+      phone: "8179142535"
+      role: "admin"
+      subscriptionRequired: false
+For others:
+users
+   uid456
+      role: "technician"
+      subscriptionRequired: true
+🔹 App Logic (Important)
+When user login:
+if (user.role === "admin") {
+   allowFullAccess();
+} else {
+   checkSubscription();
+}
+👉 This will completely skip payment for admin.
+✅ 2️⃣ Admin Full Control Panel
+Admin panel permissions:
+Feature	Admin	Technician	Supplier	Teacher
+Add User	✅	❌	❌	❌
+Delete User	✅	❌	❌	❌
+Send Notification	✅	❌	❌	❌
+View All Data	✅	30%	30%	30%
+Revenue Access	✅	❌	❌	❌
+✅ 3️⃣ Give Only 30% Control to Others
+You must use Role-Based Access Control (RBAC)
+Example in frontend:
+if (user.role === "technician") {
+   showLimitedDashboard();
+}
+Only allow:
+View own profile
+View assigned jobs
+Limited analytics
+No user management
+No payment control
+❌ 4️⃣ Notification Not Working – Fix Now
+Tell me:
+Are you using:
+Firebase Cloud Messaging (FCM)?
+Or simple in-app notification?
+Most common problem:
+🔴 Problem 1: FCM Token Not Saved
+When user login:
+const token = await getToken(messaging);
+saveTokenToFirestore(token);
+If token not saved → notification will NOT work.
+🔴 Problem 2: No Backend Trigger
+You must send notification from:
+Firebase Functions
+OR
+Admin panel backend server
+Example:
+admin.messaging().send({
+   token: userToken,
+   notification: {
+      title: "Admin Message",
+      body: "New update available"
+   }
+});
+🚀 BEST STRUCTURE FOR YOUR APP
+Since you already use:
+✅ Firebase
+✅ Google Cloud
+✅ Bunny.net
+Best Setup:
+Firebase Authentication
+Firestore (roles & subscription)
+Firebase Cloud Messaging (notifications)
+Admin Panel with role control
+Server validation (very important)
+🔥 Final Recommendation For You
+✔ Make role field mandatory
+✔ Admin skip subscription using role check
+✔ Use middleware to restrict access
+✔ Fix FCM token saving
+✔ Test notification from Firebase console first

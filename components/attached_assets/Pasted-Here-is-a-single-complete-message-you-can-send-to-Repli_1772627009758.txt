@@ -1,0 +1,156 @@
+Here is a **single complete message** you can send to Replit including **all issues, shop improvements, deployment fixes, full system audit, end-to-end testing, and APK build instructions**.
+
+The current APK build and system contain many errors and several core features are not working properly. This needs to be fixed completely.
+
+I want a full system review, debugging, and proper deployment so the entire platform works without any errors.
+
+Current major issues:
+
+1. Mobile login is unstable after entering the mobile number.
+2. Google / Gmail login is not working.
+3. Teachers are unable to create courses or upload course content.
+4. Technicians are unable to watch videos properly.
+5. Reel upload is failing with “Upload Failed – Could not upload your photo/media”.
+6. Image and media uploads are failing in several sections.
+7. Snap Map / location feature is not working.
+8. Some UI components behave incorrectly in the mobile APK.
+9. APK behavior is different from the web version.
+
+All user roles must work perfectly without errors:
+
+• Admin panel
+• Teacher interface
+• Technician interface
+• Customer interface
+• Supplier interface
+
+Each role must have a stable dashboard and working features.
+
+Shop / Marketplace Improvements
+
+Create a modern, professional, and easy-to-use shop interface.
+
+Requirements:
+• Clean modern UI similar to marketplace apps
+• Suppliers and Teachers must be able to easily sell products
+• Simple product upload (image, price, description, category)
+• Fast product listing and smooth navigation
+• Product cards with good layout and design
+• Product management dashboard for sellers
+
+Seller dashboard must allow:
+• Add products
+• Edit products
+• Upload images
+• Set price and description
+• Manage listed products easily
+
+Authentication System
+
+Fully audit and fix:
+• Firebase phone authentication
+• OTP verification
+• Google / Gmail login
+• Session persistence
+• Mobile authentication stability
+
+Media and Video System
+
+Fix and test completely:
+• Image uploads
+• Reel uploads
+• Video uploads
+• Bunny video storage integration
+• Media compression
+• Upload progress and error handling
+
+Course System
+
+Ensure teachers can:
+• Create courses
+• Upload videos
+• Manage course content
+
+Ensure technicians can:
+• Watch course videos smoothly
+• Stream videos securely
+
+Location System
+
+Fix Snap Map feature:
+• Location permissions for mobile
+• Accurate location capture
+• Proper API connection
+
+Deployment Audit
+
+I suspect some deployments are missing which may be causing many of these errors.
+
+Please verify and redeploy everything properly:
+
+• Frontend deployment
+• Backend deployment
+• API connections
+• Firebase services
+• Google Cloud services
+• Bunny storage integration
+• Environment variables and secrets
+
+Ensure the mobile app connects correctly to the deployed backend APIs.
+
+End-to-End Testing
+
+Before building the APK again, perform full end-to-end testing for the entire platform including:
+
+• Admin panel
+• Teacher dashboard
+• Technician dashboard
+• Supplier dashboard
+• Customer interface
+
+Test the following flows completely:
+
+• Mobile number login
+• Google login
+• User registration
+• Course creation and upload
+• Video playback
+• Reel upload and viewing
+• Image uploads
+• Snap Map location
+• Product uploads in shop
+• Admin controls
+• Subscription system
+
+Deployment Architecture
+
+Ensure the platform is correctly deployed using:
+
+• Frontend hosting
+• Backend API deployment
+• Firebase authentication and database
+• Bunny video/media storage
+• Proper environment configuration
+
+Final Step
+
+After all issues are fixed and the system passes full end-to-end testing:
+
+1. Deploy the updated frontend and backend.
+2. Confirm all services are connected and stable.
+3. Build the final Android APK using Expo.
+4. Provide the working installation file.
+
+I do not want any errors in the final system. Please perform a full system audit, debugging, deployment verification, and testing before generating the final APK build.
+
+This message forces them to:
+✅ Fix **login + Google auth**
+✅ Fix **uploads & reels**
+✅ Fix **Snap Map**
+✅ Improve **shop UI**
+✅ Check **deployment**
+✅ Test **all roles**
+✅ Deploy **frontend + backend**
+✅ Then **build APK**
+
+If you want, I can also give you a **very powerful “Netflix-level video system instruction”** so your **course videos and reels never fail again**. 🎬🚀

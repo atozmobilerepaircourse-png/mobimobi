@@ -1,0 +1,94 @@
+When user signs in with Google/Gmail, automatically send email to that same Gmail.
+I will give you clear final method (simple + professional).
+Since you already added Google Auth in Replit, most likely you are using NextAuth.
+If not, tell me — but this method works for both.
+✅ BEST & SIMPLE METHOD (Production Safe)
+We will:
+Detect Google sign-in success
+Get user email
+Send welcome email automatically
+Using Resend (recommended)
+🔥 FULL WORKING METHOD
+✅ STEP 1 — Create Resend Account
+Go to 👉 https://resend.com⁠�
+Sign up
+Create API Key
+Copy API Key
+✅ STEP 2 — Add API Key to Replit
+Go to:
+Replit → 🔒 Secrets
+Add:
+Copy code
+
+RESEND_API_KEY
+Paste API key → Save
+✅ STEP 3 — Install Package
+In Replit Shell:
+Copy code
+
+npm install resend
+✅ STEP 4 — Create Email File
+Create new file:
+Copy code
+
+lib/sendEmail.js
+Add this:
+JavaScript
+Copy code
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function sendWelcomeEmail(userEmail, userName) {
+  try {
+    await resend.emails.send({
+      from: "Mobi App <onboarding@resend.dev>",
+      to: userEmail,
+      subject: "Welcome to Mobi App 🎉",
+      html: `
+        <div style="font-family: Arial;">
+          <h2>Hello ${userName}</h2>
+          <p>You have successfully signed in using Google.</p>
+          <p>Welcome to Mobi App 🚀</p>
+        </div>
+      `,
+    });
+  } catch (error) {
+    console.log("Email error:", error);
+  }
+}
+✅ STEP 5 — Trigger After Google Login
+🔹 IF YOU ARE USING NEXTAUTH
+Open:
+Copy code
+
+pages/api/auth/[...nextauth].js
+Add:
+JavaScript
+Copy code
+import { sendWelcomeEmail } from "../../../lib/sendEmail";
+Inside NextAuth config:
+JavaScript
+Copy code
+callbacks: {
+  async signIn({ user, account }) {
+    if (account.provider === "google") {
+      await sendWelcomeEmail(user.email, user.name);
+    }
+    return true;
+  }
+}
+🔹 IF YOU ARE USING EXPRESS
+Inside Google callback route:
+JavaScript
+Copy code
+app.get("/auth/google/callback",
+  passport.authenticate("google"),
+  async (req, res) => {
+
+    const user = req.user;
+
+    await sendWelcomeEmail(user.email, user.displayName);
+
+    res.redirect("/dashboard");
+});

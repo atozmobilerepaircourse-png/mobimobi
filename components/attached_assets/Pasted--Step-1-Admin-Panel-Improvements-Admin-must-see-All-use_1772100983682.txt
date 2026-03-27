@@ -1,0 +1,88 @@
+✅ Step 1 – Admin Panel Improvements
+Admin must see:
+All users
+All technicians
+All suppliers
+All teachers
+All subscriptions
+All revenue reports
+Add proper dashboard cards:
+Total Users
+Active Subscriptions
+Total Revenue
+Pending Approvals
+All data must sync properly with Firebase + Google Cloud backend.
+✅ Step 2 – Ads System Fix
+Fix Ads option not working.
+After clicking ad image, it must open correct link.
+Admin must be able to:
+Upload ad image
+Add redirect URL
+Enable / Disable ads
+✅ Step 3 – Subscription Activation
+After payment:
+Subscription must activate immediately.
+Show active badge in profile.
+Subscription status visible in:
+Admin panel
+User profile
+Technician dashboard
+✅ Step 4 – Teacher Course Section
+Admin can:
+Add number of courses per teacher.
+Track number of enrolled students.
+Show in admin:
+Teacher earnings
+Course revenue
+Commission calculation
+✅ Step 5 – Revenue Tracking System
+Create complete revenue tracking:
+Admin must see:
+Supplier commission
+Teacher commission
+Technician subscription revenue
+Total platform revenue
+Monthly / Weekly filter
+Everything must be auto-calculated from database.
+✅ Step 6 – Live Chat Fix
+Problem:
+Chat half screen missing after publish.
+Messages disappearing after sending.
+Fix:
+Proper Firebase real-time listener.
+Messages should not vanish.
+Auto scroll to latest message.
+No lag.
+Optimized server sync.
+✅ Step 7 – Buy & Sell Post Control
+After creating post:
+User must get:
+Edit option
+Delete option
+Changes should update instantly in database.
+✅ Step 8 – Gmail Login Not Working
+Fix Google login:
+Proper OAuth configuration.
+Correct SHA key added.
+Authorized domain added.
+Enable Google provider in Firebase Authentication.
+Test on production build.
+✅ Step 9 – Performance Optimization
+Since targeting 10K–100K users:
+Enable Firebase indexing.
+Use pagination in chat & posts.
+Enable CDN (Bunny.net already integrated).
+Reduce heavy API calls.
+Enable lazy loading.
+✅ Step 10 – Final Testing
+Before deployment:
+Test full flow:
+Signup
+Login
+Subscription
+Chat
+Buy/Sell
+Course purchase
+Revenue tracking
+Ensure no console errors.
+Ensure mobile responsive UI.

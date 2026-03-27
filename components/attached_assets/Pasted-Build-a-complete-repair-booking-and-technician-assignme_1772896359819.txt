@@ -1,0 +1,248 @@
+Build a complete repair booking and technician assignment system for the Mobi app.
+
+OBJECTIVE
+Create a system where customers can book a repair service and the system automatically sends the job to nearby technicians based on location.
+
+---
+
+CUSTOMER BOOKING FLOW
+
+1. Customer selects:
+
+* Brand
+* Model
+* Problem (screen, battery, charging, etc.)
+* Address
+* Date and Time Slot
+
+2. Capture customer GPS location using device location.
+
+3. Save booking to database with:
+
+booking_id
+customer_id
+device_brand
+device_model
+repair_type
+price
+address
+latitude
+longitude
+date
+time_slot
+status
+
+4. Default booking status should be:
+
+Pending
+
+---
+
+TECHNICIAN LOCATION SYSTEM
+
+Each technician profile must store:
+
+technician_id
+name
+city
+skills
+latitude
+longitude
+available_for_jobs (true/false)
+rating
+verified
+
+Add a toggle in technician profile:
+
+"Available for Jobs"
+
+When OFF → technician will not receive repair jobs.
+
+---
+
+FIND NEAREST TECHNICIAN
+
+When a booking is created:
+
+1. Get customer latitude and longitude.
+2. Find technicians within 10km radius.
+3. Filter technicians:
+
+verified = true
+available_for_jobs = true
+
+4. Sort technicians by nearest distance.
+
+---
+
+JOB REQUEST SYSTEM
+
+Send job request to nearby technicians.
+
+Technician will see a "New Job Request" card with:
+
+Customer Name
+Device Brand + Model
+Repair Type
+Price
+Distance
+Address
+Time Slot
+
+Buttons:
+
+Accept
+Reject
+
+Technician has 60 seconds to accept the job.
+
+---
+
+JOB ASSIGNMENT
+
+When technician clicks ACCEPT:
+
+Update booking:
+
+status = Assigned
+technician_id = selected technician
+
+Customer should see:
+
+Technician Name
+Phone Number
+Technician Rating
+ETA
+
+---
+
+TECHNICIAN WORKFLOW
+
+Technician job screen should have these steps:
+
+Accept Job
+On The Way
+Repair Started
+Repair Completed
+
+Statuses should update in database:
+
+Pending
+Assigned
+On The Way
+Repair Started
+Completed
+Cancelled
+
+---
+
+CUSTOMER ORDER TRACKING
+
+Customer should see order status in "My Repairs":
+
+Booking ID
+Repair Type
+Technician Assigned
+Technician Phone
+Status
+Price
+
+Show live status updates.
+
+---
+
+MAP VIEW
+
+Create a technician map page.
+
+Show all technicians on a map using markers.
+
+Marker shows:
+
+Technician name
+Skills
+Online/Offline
+
+---
+
+ADMIN PANEL
+
+Create admin dashboard.
+
+Admin can see:
+
+All Bookings
+All Technicians
+Active Jobs
+Completed Jobs
+Pending Jobs
+
+Admin can:
+
+Assign technician manually
+Cancel booking
+Block technician
+Verify technician
+
+---
+
+TECHNICIAN EARNINGS
+
+Create technician earnings page.
+
+Show:
+
+Today's earnings
+Total completed jobs
+Pending payments
+
+---
+
+NOTIFICATIONS
+
+Send notifications:
+
+Customer:
+Booking confirmed
+Technician assigned
+Technician arriving
+Repair completed
+
+Technician:
+New job request
+Job assigned
+
+---
+
+UI IMPROVEMENTS
+
+Make cards clean and mobile friendly.
+
+Use:
+
+Rounded cards
+Icons
+Status colors
+
+Green = completed
+Orange = pending
+Blue = assigned
+Red = cancelled
+
+---
+
+FINAL RESULT
+
+The app should work like:
+
+Customer books repair
+↓
+System finds nearby technicians
+↓
+Technician accepts job
+↓
+Customer sees technician details
+↓
+Technician completes repair
+↓
+Booking marked completed

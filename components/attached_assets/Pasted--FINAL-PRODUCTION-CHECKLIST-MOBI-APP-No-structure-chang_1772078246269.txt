@@ -1,0 +1,160 @@
+🚀 FINAL PRODUCTION CHECKLIST – MOBI APP
+⚠️ No structure change
+⚠️ No business logic change
+Only testing + stability + optimization
+✅ 1️⃣ AUTHENTICATION TEST (No Auto Logout)
+Test:
+Login → refresh page → still logged in
+Close browser → reopen → still logged in
+Navigate between pages → no logout
+Weak network → no forced logout
+Token verified correctly in Google Cloud
+Expected Result:
+✔ Login session stable
+✔ No unexpected logout
+✅ 2️⃣ USER FLOW TEST (Start to Finish)
+Test full journey:
+Register
+Login
+Update profile
+Add post
+Browse directory
+Open profile
+Start chat
+Send message
+Open video
+Change language
+Enable auto dub
+Watch full video
+Create product listing
+Edit listing
+Check subscription
+Logout
+Expected Result:
+✔ No broken buttons
+✔ No page crash
+✔ No infinite loading
+✔ Smooth navigation
+✅ 3️⃣ LIVE CHAT TEST
+Test:
+Send message → appears instantly
+Seen ✓✓ updates correctly
+Typing indicator shows
+Online/offline updates
+Scroll up → older messages load
+No duplicate messages
+Chat works on mobile
+Expected Result:
+✔ Smooth real-time chat
+✔ No lag
+✅ 4️⃣ VIDEO PLAYER TEST (Bunny)
+Test:
+Video loads fast
+No buffering issues
+Playback speed works
+Quality selector works
+Fullscreen works
+Subtitle toggle works
+Audio switching works
+Video resumes after refresh
+Expected Result:
+✔ Smooth playback
+✔ No glitch
+✅ 5️⃣ AUTO DUB TEST (Google Cloud)
+Test:
+Select new language
+Generate dub
+Audio generated once
+Stored in Firestore
+Stored in Bunny CDN
+Second time → no regeneration
+Audio sync correct
+No delay switching
+Expected Result:
+✔ Stable multi-language playback
+✅ 6️⃣ SNAP MAP TEST
+Test:
+Map loads properly
+Current location works
+Markers appear correctly
+Role filters work
+Marker popup works
+Profile button works
+Chat button works
+No lag on zoom
+Expected Result:
+✔ Smooth interactive map
+✅ 7️⃣ HOME FEED TEST
+Test:
+Posts permanent
+Scroll smooth
+Pagination works
+No duplicate posts
+Images load from Bunny
+No white blank screen
+Expected Result:
+✔ Smooth feed
+✅ 8️⃣ BUY & SELL TEST
+Test:
+Add product
+Upload image
+Edit product
+Delete product
+Admin approve
+Filters work
+Sorting works
+No broken link
+Expected Result:
+✔ Fully working marketplace
+✅ 9️⃣ SUBSCRIPTION SYSTEM TEST
+Test:
+Plan visible in settings
+Expiry date correct
+Commission correct
+Expired plan blocks premium feature
+Upgrade reflects immediately
+Admin can update plan
+Expected Result:
+✔ Accurate subscription control
+✅ 🔟 ADMIN PANEL TEST
+Test:
+Search user
+Filter by role
+Update subscription
+Commission calculation
+Revenue summary
+No unauthorized access
+No sensitive data exposed
+Expected Result:
+✔ Stable admin control
+✅ 1️⃣1️⃣ PERFORMANCE TEST
+Test:
+Open app on slow network
+Open chat with many messages
+Open feed with many posts
+Open video multiple times
+Map with many users
+Expected Result:
+✔ No freezing
+✔ No heavy lag
+✔ Fast response
+✅ 1️⃣2️⃣ SECURITY TEST
+Test:
+User cannot edit other user data
+Technician cannot access admin panel
+Supplier cannot modify subscription
+API rejects invalid token
+Bunny API key not visible
+Google API key not visible
+Expected Result:
+✔ Secure system
+🎯 FINAL RESULT EXPECTATION
+If all tests pass:
+✔ App stable
+✔ App scalable
+✔ App secure
+✔ App smooth
+✔ App premium feel
+✔ All features working end-to-end
+From login → chat → video → auto dub → map → buy/sell → subscription → admin
+Everything working properly.

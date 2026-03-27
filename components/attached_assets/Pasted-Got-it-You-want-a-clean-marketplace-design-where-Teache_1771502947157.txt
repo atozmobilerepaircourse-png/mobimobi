@@ -1,0 +1,139 @@
+Got it 👍 You want a clean marketplace design where:
+✅ Teachers sell video courses
+✅ Suppliers sell products
+✅ Technician can see both together
+✅ Teachers listed vertically
+✅ Suppliers listed vertically
+✅ When clicking a Teacher → show only that teacher’s courses
+✅ When clicking a Supplier → show only that supplier’s products
+Let me give you a clear, professional UI structure 👇
+✅ 1️⃣ Main Shop Page (Improved Design)
+Instead of mixing everything randomly, structure it like this:
+🔷 Top Section: Toggle Tabs
+Copy code
+
+[ All ]   [ Teachers ]   [ Suppliers ]
+All → Shows both sections
+Teachers → Only teachers list
+Suppliers → Only suppliers list
+✅ 2️⃣ When "All" is Selected
+🔶 Section 1: Top Teachers (Vertical List)
+Title:
+Copy code
+
+🎓 Top Teachers
+Each Teacher Card (Vertical Scroll)
+Copy code
+
+--------------------------------
+[Profile Image]   Kumar A
+Mobile Repair Expert
+⭐ 4.8 | 12 Courses
+[ View Courses → ]
+--------------------------------
+👉 Clicking → Opens Teacher Profile Page
+🔵 Section 2: Trusted Suppliers (Vertical List)
+Title:
+Copy code
+
+🛠 Trusted Suppliers
+Each Supplier Card:
+Copy code
+
+--------------------------------
+[Logo]   ABC Spare Parts
+Hyderabad
+120 Products
+[ View Products → ]
+--------------------------------
+👉 Clicking → Opens Supplier Store Page
+✅ 3️⃣ Teacher Profile Page (When Clicked)
+Header:
+Copy code
+
+Kumar A
+Mobile Repair Specialist
+Follow | Message
+Below:
+Copy code
+
+All Courses by Kumar
+Course Grid (2 column mobile)
+Copy code
+
+[ Course Card ]
+Mobile Repair Basics
+₹999
+Switching teacher → shows that teacher's courses only.
+✅ 4️⃣ Supplier Store Page
+Header:
+Copy code
+
+ABC Spare Parts
+Hyderabad
+Contact | WhatsApp
+Below:
+Copy code
+
+All Products
+Product Grid:
+Copy code
+
+Display IC
+₹200
+Hyderabad
+Switch supplier → show that supplier's products only.
+✅ 5️⃣ BEST UI STRUCTURE (Very Clean Modern Layout)
+Shop Page Layout
+Copy code
+
+Search Bar
+
+[ All ] [ Teachers ] [ Suppliers ]
+
+--- Teachers Section ---
+Vertical scroll
+
+--- Suppliers Section ---
+Vertical scroll
+💎 BONUS: Better UX Improvement
+Add Filters
+For Teachers:
+Skill filter (Mobile Repair / Laptop / Advanced)
+Price filter
+Rating filter
+For Suppliers:
+Location filter
+Spare part category
+Price filter
+🎯 Important Design Rule
+❌ Don't mix courses + products randomly
+✅ First show PEOPLE (Teachers & Suppliers)
+✅ Then show THEIR ITEMS inside profile
+This makes it clean and professional like:
+Udemy (for teachers)
+Amazon Seller Store (for suppliers)
+🔥 Advanced Pro Design Idea
+Instead of showing everything in one long page, use:
+Option A (Simple)
+Tabs on top.
+Option B (Premium Feel)
+Two big cards like you already have:
+Copy code
+
+🎓 Teachers Marketplace
+🛠 Suppliers Marketplace
+Click → Opens separate clean pages.
+This is more scalable.
+📱 Mobile Layout Recommendation
+Use:
+Rounded cards
+Soft shadow
+Clean spacing (16px padding)
+Orange for teachers
+Blue for suppliers
+You already started this design 👍
+Just separate the logic better.
+If you want, tell me:
+Is your app Flutter? React? HTML?
+I can give you exact layout code structure for it.

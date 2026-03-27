@@ -1,0 +1,63 @@
+✅ AUTO DUB FIX – WITHOUT CHANGING VIDEO PLAYER
+Problem:
+Language selection changes in UI but original audio keeps playing.
+This means translated audio files are not being generated OR not being linked correctly.
+🔥 COMPLETE SOLUTION (KEEP SAME PLAYER)
+1️⃣ Confirm Backend Is Generating Audio Files
+After video upload, system must:
+Extract audio using FFmpeg
+Send audio to Google Speech-to-Text
+Translate transcript using Google Translation API
+Convert translated text to speech using Google Text-to-Speech
+Generate separate MP3 file per language
+Example files required:
+video123_original.mp3
+video123_hindi.mp3
+video123_tamil.mp3
+video123_telugu.mp3
+If these files do not exist → Auto dub will never work.
+2️⃣ Upload All Language Audio Files to Bunny Storage
+After generating MP3:
+• Upload to Bunny.net
+• Make sure public URL works
+• Test URL directly in browser
+• Must return 200 OK
+If URL gives error → fix CORS or permission.
+3️⃣ Save Audio URLs in Database
+For each video, database must store:
+audioTracks object like:
+original
+hindi
+tamil
+telugu
+If database does not contain separate URLs → frontend cannot switch audio.
+4️⃣ Fix Audio Switching Logic (No Player Change)
+Keep same video player.
+Instead:
+• Mute original video audio
+• Add separate HTML audio element
+• When language selected:
+Change audio.src to selected language file
+Sync audio.currentTime = video.currentTime
+Play audio • Keep syncing every 1 second
+Simple logic:
+video.muted = true
+audio.src = selectedLanguageURL
+audio.play()
+Sync currentTime
+This way: Video plays normally
+Audio comes from translated MP3
+No need to change video player.
+5️⃣ Fix Common Mistakes
+Check:
+• Is Text-to-Speech actually generating MP3?
+• Are files saved with correct names?
+• Is database updated after generation?
+• Is frontend fetching updated audioTracks?
+• Any CORS error from Bunny?
+• Any 404 error in Network tab?
+✅ FINAL WORKING STRUCTURE
+Video = visual only
+Audio = separate dynamic track
+Language change = change audio source only
+No player replacement required.

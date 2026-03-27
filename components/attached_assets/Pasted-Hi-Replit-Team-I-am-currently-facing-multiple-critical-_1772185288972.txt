@@ -1,0 +1,58 @@
+Hi Replit Team,
+
+I am currently facing multiple critical issues in my app that need immediate attention. Please review and resolve the following problems:
+
+1. Video Upload & Playback Issue
+
+- Videos are uploading but not playing properly.
+- Some uploaded videos fail to load in the player.
+- Please check video storage configuration (Bunny.net / Firebase / server path), streaming URL generation, and permissions.
+- Ensure proper encoding compatibility (HLS/MP4 adaptive streaming).
+- Auto-dub functionality should also work correctly after upload.
+
+2. Live Location Update Not Working
+
+- “Update Live Location” option is not functioning.
+- Please verify GPS permissions, API key configuration (Google Maps), and backend location save/update logic.
+- Ensure real-time location updates reflect properly in the database.
+
+3. Notification System Not Working
+
+- Admin notifications are not being delivered to users.
+- Push notifications for chats and posts are not triggering.
+- Please check Firebase Cloud Messaging (FCM) configuration, server keys, and background notification handling.
+
+4. Teacher Panel Issues
+
+- Teachers are unable to properly upload course files in some cases.
+- Teacher revenue (30% admin commission model) is not visible clearly in dashboard.
+- Payout section is not showing earnings breakdown.
+- Need proper:
+  - Revenue tracking (Total sales, Admin commission, Net teacher earnings)
+  - Withdrawal request option
+  - Admin payout approval system
+  - Transaction history for teachers
+
+5. General Stability
+
+- Ensure all modules work smoothly from start to finish.
+- Fix any API errors, database sync issues, or permission conflicts.
+- Improve loading speed and error handling.
+
+Please fully test:
+
+- Admin panel
+- Teacher panel
+- Student side
+- Video player
+- Payment flow
+- Notifications
+- Location services
+
+This is only improvement and bug fixing. Do not change the existing structure of the app.
+
+Kindly resolve all issues and confirm once everything is stable and production-ready.
+
+Thank you.
+
+Arun

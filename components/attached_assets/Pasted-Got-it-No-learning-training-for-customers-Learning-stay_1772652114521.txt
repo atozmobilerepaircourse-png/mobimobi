@@ -1,0 +1,292 @@
+Got it 👍 **No learning/training for customers.** Learning stays only for **technicians/teachers**.
+So the **Customer side should focus only on services, repair, insurance, and buying**.
+
+Here is the **final clean structure for the Customer interface**.
+
+---
+
+# 📱 Final Customer Navigation
+
+Bottom menu:
+
+```
+🏠 Home
+🔎 Find Experts
+➕ Post Job
+🛒 Marketplace
+👤 Profile
+```
+
+Simple and easy for customers.
+
+---
+
+# 🏠 Home (Customer Dashboard)
+
+Top:
+
+```
+Search repair, technician, spare parts...
+```
+
+### Quick Actions
+
+```
+🔧 Request Repair
+🛡 Device Insurance
+👨‍🔧 Find Technician
+📹 Live Repair Help
+```
+
+These are the **main customer actions**.
+
+---
+
+# 🔧 Request Repair
+
+Customer posts repair request.
+
+Example:
+
+```
+Device: iPhone 11
+Problem: Screen broken
+Location: Auto detect
+Budget: ₹2000
+Upload Photo
+```
+
+Nearby technicians get notification and can:
+
+```
+Accept Job
+Chat
+Call
+```
+
+---
+
+# 🛡 Device Insurance
+
+Customer can protect device.
+
+Example plans:
+
+```
+Basic Plan – ₹30/month
+Repair discount up to ₹500
+```
+
+Customer adds device:
+
+```
+Device Name
+IMEI / Serial
+Purchase Date
+Photo
+```
+
+If phone is damaged → customer can request **discount repair**.
+
+Admin controls pricing.
+
+---
+
+# 👨‍🔧 Find Experts
+
+Directory showing:
+
+```
+Technicians
+Suppliers
+Nearby experts
+Top rated
+```
+
+Card example:
+
+```
+Arun
+⭐ 4.8 Rating
+📍 2 km away
+Mobile Repair Specialist
+
+[Chat] [Request Service]
+```
+
+---
+
+# 📹 Live Repair Help
+
+Customer can join live session with technician.
+
+Example:
+
+```
+My phone not charging
+```
+
+Technician helps live.
+
+This makes your platform **very unique**.
+
+---
+
+# 🛒 Marketplace
+
+Customers can buy:
+
+```
+Mobile parts
+Accessories
+Used phones
+Repair tools
+```
+
+Filters:
+
+```
+Price
+Location
+Condition
+Verified supplier
+```
+
+---
+
+# ➕ Post Job
+
+When customer presses ➕:
+
+```
+Post Job Request
+Ask Repair Question
+Sell Phone
+```
+
+Example job:
+
+```
+Need iPhone screen replacement
+Location: Hyderabad
+Budget: ₹1500
+Photo upload
+```
+
+---
+
+# ❓ Ask Repair Question
+
+Customer asks problem:
+
+```
+Phone heating issue
+What should I do?
+```
+
+Technicians reply with solutions.
+
+---
+
+# 📍 Nearby Section
+
+Show location-based activity:
+
+```
+Nearby technicians
+Nearby repairs
+Nearby job requests
+```
+
+Repair services are **location based**, so this helps a lot.
+
+---
+
+# ⭐ Trust & Ratings
+
+Every technician profile shows:
+
+```
+⭐ Rating
+Trust score
+Reviews
+Completed repairs
+Verified badge
+```
+
+Customers choose better technicians.
+
+---
+
+# 👤 Customer Profile
+
+Dashboard:
+
+```
+My Repairs
+My Insurance
+My Job Requests
+My Purchases
+Saved Technicians
+Reviews
+Subscription
+```
+
+---
+
+# 🔔 Notifications
+
+Customer receives alerts for:
+
+```
+Technician accepted job
+New message
+Repair completed
+Insurance expiry
+Live session started
+```
+
+---
+
+# 🧾 Final Customer Ecosystem
+
+Your customer side will include:
+
+```
+Repair Requests
+Technician Directory
+Device Insurance
+Marketplace
+Live Help
+Repair Questions
+```
+
+No learning section.
+
+---
+
+# ⭐ Final Conclusion
+
+Your platform becomes a **complete repair ecosystem**:
+
+```
+Customers → request repair
+Technicians → provide service
+Suppliers → sell parts
+Teachers → train technicians
+```
+
+For customers the app becomes:
+
+```
+Find Repair
+Fix Device
+Protect Device
+Buy Parts
+```
+
+Simple and powerful.
+
+---
+
+✅ If you want, I can also show you **one very important feature missing in your insurance idea** that will **prevent people from abusing the ₹30 insurance plan** (very important before launch).

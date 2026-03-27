@@ -1,0 +1,370 @@
+# 🚀 COMPLETE STEP-BY-STEP IMPLEMENTATION PLAN
+
+## Full System Guide for Replit (Start → Finish)
+
+This is the complete implementation plan for:
+
+* Single device login
+* Auto logout old device
+* Lock after repeated switching
+* Subscription expiry enforcement
+* Admin notification on lock
+* Central support number control
+* WhatsApp redirect
+* Admin unlock
+* Admin role switching
+* Works on Web + Expo
+
+Replit must follow this exactly.
+
+---
+
+# 🧱 STEP 1 — FIREBASE SETUP
+
+## 1.1 Enable Services
+
+Enable in Firebase:
+
+* Authentication (Email/Password or Phone)
+* Firestore Database
+* (Optional later) Firebase Functions
+
+---
+
+# 🗂 STEP 2 — FIRESTORE DATABASE STRUCTURE
+
+Create these collections exactly as written.
+
+---
+
+## 2.1 users Collection
+
+Path:
+users/{userId}
+
+Fields:
+
+name: string
+phone: string
+role: "student" | "teacher" | "admin"
+activeDeviceId: string | null
+deviceChangeCount: number
+isLocked: boolean
+subscriptionExpiry: number (timestamp in ms)
+createdAt: timestamp
+
+Default values when user created:
+
+activeDeviceId: null
+deviceChangeCount: 0
+isLocked: false
+
+---
+
+## 2.2 appSettings Collection
+
+Path:
+appSettings/contactInfo
+
+Fields:
+
+supportNumber: "+918179142535"
+whatsappLink: "[https://wa.me/918179142535](https://wa.me/918179142535)"
+
+IMPORTANT:
+
+* Do NOT hardcode phone number anywhere in frontend.
+* Always fetch from Firestore.
+
+---
+
+## 2.3 adminNotifications Collection
+
+Path:
+adminNotifications/{autoId}
+
+Fields:
+
+type: "ACCOUNT_LOCKED"
+userId: string
+userName: string
+phone: string
+reason: string
+time: timestamp
+read: false
+
+---
+
+# 📱 STEP 3 — DEVICE ID SYSTEM
+
+## 3.1 Expo Version
+
+Install:
+
+expo-secure-store
+expo-crypto
+
+Create device.js:
+
+* Generate device ID once
+* Store in SecureStore
+* Reuse on next login
+
+Device ID must stay same unless app reinstalled.
+
+---
+
+## 3.2 Web Version
+
+Use localStorage:
+
+* If deviceId not found → generate random UUID
+* Save to localStorage
+* Reuse next time
+
+---
+
+# 🔐 STEP 4 — COMPLETE LOGIN SECURITY FLOW
+
+This logic must run immediately after Firebase login
+BEFORE dashboard loads.
+
+---
+
+## 4.1 Fetch Required Data
+
+* Get deviceId
+* Fetch user document
+* Fetch contactInfo document
+
+---
+
+## 4.2 SECURITY CHECK ORDER (VERY IMPORTANT)
+
+Checks must run in this exact order:
+
+---
+
+### CHECK 1 — If Account is Locked
+
+If isLocked == true:
+
+* Show popup:
+  "Your account has been locked due to multiple device login attempts."
+* Show supportNumber from Firestore
+* Redirect to whatsappLink
+* Sign out user
+* Stop execution
+
+---
+
+### CHECK 2 — Subscription Expired
+
+If Date.now() > subscriptionExpiry:
+
+* Show popup:
+  "Your subscription has expired."
+* Show supportNumber
+* Redirect to WhatsApp
+* Sign out
+* Stop execution
+
+---
+
+### CHECK 3 — Device Control Logic
+
+#### Case A — First Login
+
+If activeDeviceId is null:
+
+→ Save current deviceId in Firestore
+
+---
+
+#### Case B — Same Device
+
+If activeDeviceId == deviceId:
+
+→ Allow login
+
+---
+
+#### Case C — Device Changed
+
+If activeDeviceId != deviceId:
+
+1. Increase deviceChangeCount by 1
+
+2. If deviceChangeCount > 1:
+
+   * Set isLocked = true
+   * Save updated deviceChangeCount
+   * Create adminNotifications document
+   * Show lock popup
+   * Sign out
+   * Stop execution
+
+3. Else:
+
+   * Update activeDeviceId = new deviceId
+   * Save deviceChangeCount
+
+---
+
+# 🔄 STEP 5 — REALTIME AUTO LOGOUT SYSTEM
+
+After user enters app, start Firestore listener:
+
+If activeDeviceId changes:
+
+* Show alert: "Logged in on another device"
+* Sign out immediately
+
+If isLocked becomes true:
+
+* Show lock popup
+* Sign out immediately
+
+This ensures:
+
+* Old device logs out instantly
+* Real-time protection
+
+---
+
+# 🚨 STEP 6 — LOCK POPUP SYSTEM
+
+Popup must:
+
+* Show dynamic supportNumber
+* Redirect using whatsappLink
+* Not hardcode any number
+
+Message:
+
+Your account has been locked due to multiple device login attempts.
+Please contact support: {supportNumber}
+
+After OK → redirect to WhatsApp
+
+---
+
+# 💳 STEP 7 — SUBSCRIPTION EXPIRED POPUP
+
+Message:
+
+Your subscription has expired.
+Please renew to continue.
+Contact: {supportNumber}
+
+Then redirect to WhatsApp.
+
+---
+
+# 👑 STEP 8 — ADMIN PANEL FEATURES
+
+Admin dashboard must include:
+
+---
+
+## 8.1 Unlock User
+
+When admin clicks Unlock:
+
+Update user:
+
+isLocked = false
+deviceChangeCount = 0
+activeDeviceId = null
+
+User can login again fresh.
+
+---
+
+## 8.2 Switch User Role
+
+Admin must be able to change:
+
+student
+teacher
+admin
+
+Update:
+
+role = "teacher" (example)
+
+Role change must reflect on next login.
+
+---
+
+## 8.3 View Lock Notifications
+
+Admin panel must:
+
+* Show adminNotifications list
+* Highlight unread notifications
+* Mark notification as read
+
+---
+
+# 🎯 STEP 9 — ROLE BASED ACCESS CONTROL
+
+After successful login + security checks:
+
+If role == "admin" → Admin Dashboard
+If role == "teacher" → Teacher Dashboard
+If role == "student" → Student Dashboard
+
+Do not allow role-based routes without validation.
+
+---
+
+# 🔒 FINAL SYSTEM BEHAVIOR
+
+First login → Allowed
+Second device login → Old device logs out
+Repeat switching → Account locked
+Lock event → Admin notified
+Locked login → Popup + WhatsApp
+Subscription expired → Renewal popup
+Admin unlock → Fresh login allowed
+Admin change role → Access updated
+Support number change → Updates everywhere automatically
+
+---
+
+# ⚠ IMPORTANT RULES FOR REPLIT
+
+1. Do NOT hardcode support number.
+2. Run security checks before dashboard loads.
+3. Keep real-time listener active.
+4. Use secure storage for device ID.
+5. All redirects must stay inside app.
+6. Firestore writes must be properly awaited.
+7. Do not allow bypassing checks.
+
+---
+
+# ✅ END RESULT
+
+This system:
+
+* Prevents account sharing
+* Protects subscription revenue
+* Detects misuse instantly
+* Gives admin full control
+* Works for Web and Expo
+* Business-grade security model
+
+---
+
+END OF COMPLETE IMPLEMENTATION GUIDE
+
+If you want, next I can give:
+
+* Firestore security rules
+* Production deployment checklist
+* Backend email alert setup
+* 2-device or 3-attempt advanced model
+
+Tell me the next step.

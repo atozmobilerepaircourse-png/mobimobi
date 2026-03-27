@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mobix Smart Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #0F172A;--secondary-color: #00E676;--emergency-color: #FF3B30;--bg-color: #F8FAFC;
+        }
+        body {
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-24 max-w-md mx-auto bg-white shadow-xl min-h-screen relative overflow-x-hidden">
+<header class="px-5 pt-12 pb-4 bg-white sticky top-0 z-10">
+<div class="flex justify-between items-center">
+<div>
+<p class="text-sm text-gray-500 font-medium">Welcome back,</p>
+<h1 class="text-xl font-bold text-[var(--primary-color)]">Rahul K.</h1>
+</div>
+<div class="flex gap-3">
+<button class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-[var(--primary-color)]">notifications</span>
+<span class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMpOKrRB5AaApxTvKi1T3Au_7jDAsGIjstWXNrQNsc47quhFR2byJ1I9oHc2NnFk2h_h5E20_3woQFxPrjuXjKjTMZ7EK54XEOs01CN7WJHJB84dxcVsWqBWRo7_inTrPvoQyBXL7TQtzWX7xv0dFkHmJ6QJnq5IUw-DGC87wNOM766bK1LpGnr5nksnotGNgWVZUYjfgmM68JXaB2G832mR58eOwvJZiQD5Je4y7ZLfiie8IaCS1a51JhpKbRMddZw5P2D8R1YUA"/>
+</div>
+</div>
+</div>
+</header>
+<main class="px-5 space-y-6">
+<section>
+<div class="bg-[var(--primary-color)] rounded-3xl p-5 text-white shadow-lg relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+<div class="absolute -bottom-10 -left-10 w-32 h-32 bg-[var(--secondary-color)]/20 rounded-full blur-2xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<div class="flex items-center gap-1.5 bg-white/10 px-2 py-1 rounded-full w-max mb-3">
+<span class="w-2 h-2 rounded-full bg-[var(--secondary-color)] animate-pulse"></span>
+<span class="text-[10px] font-semibold tracking-wider uppercase text-white/80">Auto-Detected</span>
+</div>
+<h2 class="text-2xl font-bold mb-1">iPhone 15 Pro</h2>
+<p class="text-sm text-white/70">256GB • iOS 17.2</p>
+</div>
+<div class="flex flex-col items-center justify-center w-16 h-16 rounded-full border-4 border-[var(--secondary-color)]/30 border-t-[var(--secondary-color)] rotate-[-45deg]">
+<div class="rotate-[45deg] text-center">
+<span class="block text-lg font-bold text-[var(--secondary-color)]">92</span>
+</div>
+</div>
+</div>
+<div class="mt-5 flex items-center gap-3 bg-white/5 rounded-2xl p-3 backdrop-blur-sm border border-white/10 relative z-10">
+<div class="w-8 h-8 rounded-full bg-[var(--secondary-color)]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[var(--secondary-color)] text-sm">health_and_safety</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-white">Excellent Condition</p>
+<p class="text-xs text-white/60">Battery health at 98%</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition-colors">
+<span class="material-symbols-outlined text-[var(--primary-color)]">radar</span>
+</div>
+<span class="text-[11px] font-medium text-gray-700 text-center leading-tight">Quick<br/>Scan</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center group-hover:bg-indigo-100 transition-colors">
+<span class="material-symbols-outlined text-indigo-600">build</span>
+</div>
+<span class="text-[11px] font-medium text-gray-700 text-center leading-tight">Book<br/>Repair</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center group-hover:bg-red-100 transition-colors border border-red-100 relative shadow-sm">
+<span class="absolute -top-1 -right-1 w-3 h-3 bg-[var(--emergency-color)] rounded-full border-2 border-white"></span>
+<span class="material-symbols-outlined text-[var(--emergency-color)]">emergency</span>
+</div>
+<span class="text-[11px] font-bold text-[var(--emergency-color)] text-center leading-tight">SOS<br/>Repair</span>
+</button>
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-14 h-14 rounded-2xl bg-teal-50 flex items-center justify-center group-hover:bg-teal-100 transition-colors">
+<span class="material-symbols-outlined text-teal-600">headphones</span>
+</div>
+<span class="text-[11px] font-medium text-gray-700 text-center leading-tight">Buy<br/>Accessories</span>
+</button>
+</div>
+</section>
+<section>
+<div class="bg-white border border-gray-100 rounded-3xl p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-[var(--primary-color)]">Diagnostic Health</h3>
+<button class="text-[var(--primary-color)] font-medium text-sm flex items-center">
+                        Details <span class="material-symbols-outlined text-sm ml-1">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-2 mb-5">
+<div class="bg-gray-50 rounded-2xl p-3 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-green-500 mb-1 text-[20px]">battery_full_alt</span>
+<span class="text-xs font-semibold text-gray-800">Battery</span>
+<span class="text-[10px] text-gray-500">Good</span>
+</div>
+<div class="bg-gray-50 rounded-2xl p-3 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-orange-500 mb-1 text-[20px]">volume_up</span>
+<span class="text-xs font-semibold text-gray-800">Speaker</span>
+<span class="text-[10px] text-orange-600">Needs Check</span>
+</div>
+<div class="bg-gray-50 rounded-2xl p-3 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-green-500 mb-1 text-[20px]">camera</span>
+<span class="text-xs font-semibold text-gray-800">Camera</span>
+<span class="text-[10px] text-gray-500">Perfect</span>
+</div>
+</div>
+<button class="w-full bg-[var(--primary-color)] hover:bg-gray-800 text-white font-semibold py-3.5 rounded-2xl flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[var(--secondary-color)]">data_saver_on</span>
+                    Run Full Diagnostics
+                </button>
+</div>
+</section>
+<section>
+<div class="bg-gradient-to-r from-[var(--primary-color)] to-indigo-900 rounded-3xl p-5 text-white flex justify-between items-center shadow-md relative overflow-hidden">
+<div class="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-[var(--secondary-color)]/20 to-transparent"></div>
+<div class="relative z-10 max-w-[65%]">
+<span class="text-[10px] uppercase font-bold tracking-wider text-[var(--secondary-color)] mb-1 block">Mobix Shield</span>
+<h3 class="text-lg font-bold mb-1 leading-tight">Protection Plan</h3>
+<p class="text-xs text-white/80 mb-3">Cover accidental damages from ₹199/yr</p>
+<button class="bg-white text-[var(--primary-color)] text-xs font-bold px-4 py-2 rounded-full shadow-sm">
+                        View Plans
+                    </button>
+</div>
+<div class="relative z-10 w-20 h-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[64px] text-[var(--secondary-color)]/80 drop-shadow-lg">security</span>
+</div>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-bold text-[var(--primary-color)]">Trending Accessories</h3>
+<button class="text-gray-500 font-medium text-sm">See All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2 -mx-5 px-5">
+<div class="min-w-[140px] bg-white border border-gray-100 rounded-2xl p-3 shadow-sm flex flex-col">
+<div class="w-full h-24 bg-gray-50 rounded-xl mb-3 flex items-center justify-center relative">
+<span class="absolute top-1 left-1 bg-[var(--secondary-color)] text-[var(--primary-color)] text-[9px] font-bold px-1.5 py-0.5 rounded">20% OFF</span>
+<img alt="Earbuds" class="w-16 h-16 object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIVVPtzwdulVXPy7yzJlXqFzlPCaBN2pU5AifrL2mPbxKcbU9cs4bxFL6bH0Gm8Cc_jAGR1eIEEBfMV5w80ziW-BSe21THSjQYYarALROQZrL6z8LlRIGNQ0FYN47Nf2T-UiDmfs6D4pAHFHOJpI5A5jBTR-gFZaHVFyQEy5L2dx2_VpD9mWyMbiwuqAT_jlhenClSfyH4TLMIH4-I5GE2qxilyMn8aFtCAHIPxoBVkFSS79gkAhg6zM4aVyg31OQYOpw0B2XocHQ"/>
+</div>
+<h4 class="text-xs font-semibold text-gray-800 mb-1 line-clamp-1">Pro Wireless Earbuds</h4>
+<div class="mt-auto flex justify-between items-center">
+<span class="text-sm font-bold text-[var(--primary-color)]">₹1,299</span>
+<button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+<div class="min-w-[140px] bg-white border border-gray-100 rounded-2xl p-3 shadow-sm flex flex-col">
+<div class="w-full h-24 bg-gray-50 rounded-xl mb-3 flex items-center justify-center">
+<img alt="Charger" class="w-16 h-16 object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8QAuHcipFUyWkPruHXlMR-p-n72uSUX3l8Cgtqg86qxKn0OOnQvfAnwahEcpa-qZT_qW-f23tQqCC7AG8gk90N9_eWWbDbyLadC-Py9zgqyHGKS-qnKjd3c-8kHkKXU0zPbVOHff3taum--zarN-D6JFdQSOcTuFr0UDYcNvejc46xPt_PWySWeBPZuEQywNWu--M9cLFVxvldYtOwQPVrHTcAxSl9MQPe7gk826K2LUE0S-Nc0K1mfwGDJerOrLx6qufZZpByvQ"/>
+</div>
+<h4 class="text-xs font-semibold text-gray-800 mb-1 line-clamp-1">20W Fast Charger</h4>
+<div class="mt-auto flex justify-between items-center">
+<span class="text-sm font-bold text-[var(--primary-color)]">₹499</span>
+<button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+<div class="min-w-[140px] bg-white border border-gray-100 rounded-2xl p-3 shadow-sm flex flex-col">
+<div class="w-full h-24 bg-gray-50 rounded-xl mb-3 flex items-center justify-center">
+<img alt="Case" class="w-16 h-16 object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo_29p3nC8Px555oTL_usbZvHcG1jNLRhCbZGpsHICxUEcNkbZmshzBsnQ3FdZUpYucMCEm4GixZP1Qqffo7p7zwR-6ch9cfJJvg2RmoKK2ycAJqqK5TwL2UUucCFv-AM1bo73f7QxyFQZ0n_wBCWlZ656vj_LAMPU75u2lMMzFFD1Nn0yoqVTgmvfdhtU3Jm3X1-hpVw7bJAOYVFeoLLUs4CqZ6y60lhi5N9knV894GgVG_R-chmXF57HKgih4-cHXEyEYofv9kY"/>
+</div>
+<h4 class="text-xs font-semibold text-gray-800 mb-1 line-clamp-1">Silicone Case</h4>
+<div class="mt-auto flex justify-between items-center">
+<span class="text-sm font-bold text-[var(--primary-color)]">₹299</span>
+<button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 pb-safe z-50 max-w-md mx-auto">
+<div class="flex justify-between px-6 py-3">
+<a class="flex flex-col items-center gap-1 text-[var(--primary-color)]" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[var(--primary-color)] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">build</span>
+<span class="text-[10px] font-medium">Repair</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[var(--primary-color)] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">storefront</span>
+<span class="text-[10px] font-medium">Shop</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[var(--primary-color)] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">forum</span>
+<span class="text-[10px] font-medium">Community</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-[var(--primary-color)] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+<div class="h-5"></div>
+</nav>
+
+</body></html>

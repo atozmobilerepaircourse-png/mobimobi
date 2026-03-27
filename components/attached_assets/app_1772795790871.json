@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Mobix Diagnostics",
+    "slug": "mobix-diagnostics",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Mobix Diagnostics needs camera access to test the camera and flashlight.",
+        "NSMicrophoneUsageDescription": "Mobix Diagnostics needs microphone access to test the microphone.",
+        "NSLocationWhenInUseUsageDescription": "Mobix Diagnostics needs location access to test GPS."
+      }
+    },
+    "android": {
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
